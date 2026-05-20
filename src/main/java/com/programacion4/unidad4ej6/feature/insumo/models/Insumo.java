@@ -13,12 +13,14 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.FetchType;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "insumos")
 @Data
+@Builder
 @NoArgsConstructor 
 @AllArgsConstructor
 public class Insumo {
@@ -32,16 +34,17 @@ public class Insumo {
     @Column(nullable = false, unique = true)
     private String codigoInterno;
 
-    @Column(nullable = false)
+    
+    @Column(nullable = false) @Builder.Default
     private Double stockActual = 0.0;
 
-    @Column(nullable = false)
+    @Column(nullable = false) @Builder.Default
     private Boolean activo = true;
 
-    @OneToMany(mappedBy = "insumo", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "insumo", cascade = CascadeType.ALL, fetch = FetchType.LAZY) @Builder.Default
     private List<HistorialPrecio> historialPrecios = new ArrayList<>();
 
-    @OneToMany(mappedBy = "insumo", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "insumo", cascade = CascadeType.ALL, fetch = FetchType.LAZY) @Builder.Default
     private List<MovimientoStock> movimientosStock = new ArrayList<>();
 
     public void changeStatus() {
