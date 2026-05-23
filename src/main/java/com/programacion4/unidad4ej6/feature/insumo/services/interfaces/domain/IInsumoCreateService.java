@@ -1,8 +1,10 @@
 package com.programacion4.unidad4ej6.feature.insumo.services.interfaces.domain;
 
-import com.programacion4.unidad4ej6.feature.insumo.dtos.request.InsumoCreateRequestDto;
-import com.programacion4.unidad4ej6.feature.insumo.dtos.response.InsumoResponseDto;
+import com.programacion4.unidad4ej6.feature.insumo.dtos.request.InsumoCreateDTO;
+import com.programacion4.unidad4ej6.feature.insumo.dtos.response.InsumoResponseDTO;
 
 public interface IInsumoCreateService {
-    InsumoResponseDto crearInsumo(InsumoCreateRequestDto dto);
+    
+    InsumoResponseDTO createInsumo(InsumoCreateDTO dto);
+
 }
