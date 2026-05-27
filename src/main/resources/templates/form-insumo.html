@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Insumo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 500px; margin: 0 auto; }
+        h1 { color: #2c3e50; text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #34495e; }
+        input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
+        .btn-primary { background-color: #3498db; color: white; }
+        .btn-primary:hover { background-color: #2980b9; }
+        .btn-secondary { background-color: #95a5a6; color: white; }
+        .btn-secondary:hover { background-color: #7f8c8d; }
+        .actions { margin-top: 20px; display: flex; gap: 10px; justify-content: center; }
+        .error { color: #e74c3c; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Registrar nuevo insumo</h1>
+        <form th:action="@{/insumos/registro}" th:object="${insumo}" method="post">
+            <div class="form-group">
+                <label for="nombre">Nombre:</label>
+                <input type="text" th:field="*{nombre}" id="nombre" placeholder="Nombre del insumo" />
+            </div>
+            <div class="form-group">
+                <label for="codigoInterno">Código Interno:</label>
+                <input type="text" th:field="*{codigoInterno}" id="codigoInterno" placeholder="LUMI-XXXX" />
+            </div>
+            <div class="form-group">
+                <label for="precioInicial">Precio Inicial:</label>
+                <input type="number" step="0.01" th:field="*{precioInicial}" id="precioInicial" placeholder="0.00" />
+            </div>
+            <div class="form-group">
+                <label for="stockActual">Stock Inicial:</label>
+                <input type="number" step="0.01" th:field="*{stockActual}" id="stockActual" placeholder="0" />
+            </div>
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Guardar insumo</button>
+                <a th:href="@{/}" class="btn btn-secondary">Volver al menú</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

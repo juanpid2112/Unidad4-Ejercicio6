@@ -55,15 +55,19 @@ public class GlobalExceptionHandler {
      * @param ex La excepción genérica
      * @return La respuesta HTTP con el estado de la excepción
      */
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<BaseResponse<Object>> handleGeneric(Exception ex) {
-        // En producción, no mostrar el ex.getMessage() detallado para evitar fugas de info
-        BaseResponse<Object> response = BaseResponse.builder()
-                .message("Ocurrió un error inesperado")
-                .errors(List.of("Contacte al administrador"))
-                .timestamp(Instant.now().toString())
-                .build();
+    
+    //@ExceptionHandler(Exception.class)
+public ResponseEntity<BaseResponse<Object>> handleGeneric(Exception ex) {
 
-        return ResponseEntity.internalServerError().body(response); 
-    }
+    ex.printStackTrace(); // 🔥 muestra error en consola
+
+    BaseResponse<Object> response = BaseResponse.builder()
+            .message(ex.getMessage()) // 🔥 muestra error real
+            .errors(List.of(ex.toString()))
+            .timestamp(Instant.now().toString())
+            .build();
+
+    return ResponseEntity.internalServerError().body(response); 
 }
+}
+ 

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Gestión de Insumos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; text-align: center; }
+        .container { max-width: 600px; margin: 0 auto; }
+        h1 { color: #2c3e50; }
+        .menu { margin-top: 30px; display: flex; flex-direction: column; gap: 15px; align-items: center; }
+        .btn { display: inline-block; padding: 12px 30px; background-color: #3498db; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; }
+        .btn:hover { background-color: #2980b9; }
+        .btn-secondary { background-color: #2ecc71; }
+        .btn-secondary:hover { background-color: #27ae60; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Gestión de Insumos</h1>
+        <p>Bienvenido al sistema de gestión de insumos. Seleccione una opción para continuar.</p>
+        <div class="menu">
+            <a th:href="@{/insumos/registro}" class="btn btn-secondary">Registrar nuevo insumo</a>
+            <a th:href="@{/insumos/listado}" class="btn">Ver listado de insumos</a>
+        </div>
+    </div>
+</body>
+</html>
